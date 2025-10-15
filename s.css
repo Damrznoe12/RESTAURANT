@@ -1,0 +1,564 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+:root {
+    --fondo: #121212;
+    --dorado: #D4AF37;
+    --gris-claro: #C0C0C0;
+    --gris-oscuro: #1F1F1F;
+    --blanco: #F5F5F5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--fondo);
+    color: var(--blanco);
+    scroll-behavior: smooth;
+}
+
+/* 🌟 Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    z-index: 10;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.logo {
+    font-weight: 700;
+    color: var(--dorado);
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--gris-claro);
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--dorado);
+    text-shadow: 0 0 8px var(--dorado);
+}
+
+/* 🏞️ Hero */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)),
+        url("https://images.unsplash.com/photo-1525610553991-2bede1a236e2?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--blanco);
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: var(--dorado);
+    text-shadow: 0 0 15px rgba(212,175,55,0.5);
+}
+
+.hero p {
+    margin: 15px 0;
+    font-size: 1.2rem;
+    max-width: 700px;
+    color: var(--gris-claro);
+}
+
+.btn {
+    background: var(--gris-oscuro);
+    color: var(--dorado);
+    padding: 12px 25px;
+    border: 2px solid var(--dorado);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dorado);
+    color: var(--fondo);
+    box-shadow: 0 0 15px var(--dorado);
+}
+
+/* ✨ Secciones */
+.section {
+    padding: 100px 10%;
+    text-align: center;
+    background: var(--fondo);
+}
+
+.section h2 {
+    color: var(--dorado);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+/* 👨‍🍳 Nosotros */
+.about {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.about img {
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.about p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--gris-claro);
+}
+
+/* 🍽 Carta */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.plato {
+    background: var(--gris-oscuro);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.plato:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.plato img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.plato h3 {
+    color: var(--dorado);
+    margin-top: 10px;
+}
+
+.plato p {
+    padding: 0 10px;
+    font-size: 0.95rem;
+    color: var(--gris-claro);
+}
+
+.plato span {
+    display: block;
+    margin: 10px;
+    font-weight: bold;
+    color: var(--dorado);
+}
+
+/* 📸 Galería */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.galeria-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.4s, box-shadow 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.galeria-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+/* 🕓 Reservas */
+.reserva-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: auto;
+}
+
+.reserva-form input {
+    padding: 12px;
+    border: 2px solid var(--dorado);
+    border-radius: 8px;
+    background: var(--gris-oscuro);
+    color: var(--blanco);
+}
+
+.reserva-form input::placeholder {
+    color: var(--gris-claro);
+}
+
+.reserva-form button {
+    background: transparent;
+    color: var(--dorado);
+    border: 2px solid var(--dorado);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.reserva-form button:hover {
+    background: var(--dorado);
+    color: var(--fondo);
+}
+
+/* 📞 Footer */
+.footer {
+    background: #0c0c0c;
+    color: var(--gris-claro);
+    text-align: center;
+    padding: 40px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ✨ Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section {
+    animation: fadeIn 0.8s ease;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+:root {
+    --fondo: #121212;
+    --dorado: #D4AF37;
+    --gris-claro: #C0C0C0;
+    --gris-oscuro: #1F1F1F;
+    --blanco: #F5F5F5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--fondo);
+    color: var(--blanco);
+    scroll-behavior: smooth;
+}
+
+/* 🌟 Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    z-index: 10;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.logo {
+    font-weight: 700;
+    color: var(--dorado);
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--gris-claro);
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--dorado);
+    text-shadow: 0 0 8px var(--dorado);
+}
+
+/* 🏞️ Hero */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)),
+        url("https://images.unsplash.com/photo-1525610553991-2bede1a236e2?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--blanco);
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: var(--dorado);
+    text-shadow: 0 0 15px rgba(212,175,55,0.5);
+}
+
+.hero p {
+    margin: 15px 0;
+    font-size: 1.2rem;
+    max-width: 700px;
+    color: var(--gris-claro);
+}
+
+.btn {
+    background: var(--gris-oscuro);
+    color: var(--dorado);
+    padding: 12px 25px;
+    border: 2px solid var(--dorado);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dorado);
+    color: var(--fondo);
+    box-shadow: 0 0 15px var(--dorado);
+}
+
+/* ✨ Secciones */
+.section {
+    padding: 100px 10%;
+    text-align: center;
+    background: var(--fondo);
+}
+
+.section h2 {
+    color: var(--dorado);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+/* 👨‍🍳 Nosotros */
+.about {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.about img {
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.about p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--gris-claro);
+}
+
+/* 🍽 Carta */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.plato {
+    background: var(--gris-oscuro);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.plato:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.plato img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.plato h3 {
+    color: var(--dorado);
+    margin-top: 10px;
+}
+
+.plato p {
+    padding: 0 10px;
+    font-size: 0.95rem;
+    color: var(--gris-claro);
+}
+
+.plato span {
+    display: block;
+    margin: 10px;
+    font-weight: bold;
+    color: var(--dorado);
+}
+
+/* 📸 Galería */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.galeria-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.4s, box-shadow 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.galeria-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+/* 🕓 Reservas */
+.reserva-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: auto;
+}
+
+.reserva-form input {
+    padding: 12px;
+    border: 2px solid var(--dorado);
+    border-radius: 8px;
+    background: var(--gris-oscuro);
+    color: var(--blanco);
+}
+
+.reserva-form input::placeholder {
+    color: var(--gris-claro);
+}
+
+.reserva-form button {
+    background: transparent;
+    color: var(--dorado);
+    border: 2px solid var(--dorado);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.reserva-form button:hover {
+    background: var(--dorado);
+    color: var(--fondo);
+}
+
+/* 📞 Footer */
+.footer {
+    background: #0c0c0c;
+    color: var(--gris-claro);
+    text-align: center;
+    padding: 40px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ✨ Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section {
+    animation: fadeIn 0.8s ease;
+}
+
+/* 🎨 Logo elegante */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 28px;
+    color: var(--dorado);
+    filter: drop-shadow(0 0 5px rgba(212,175,55,0.6));
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-text .main-title {
+    font-size: 1.2rem;
+    color: var(--dorado);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logo-text .subtitle {
+    font-size: 0.8rem;
+    color: var(--gris-claro);
+    letter-spacing: 1px;
+}
+
+/* ✨ animación sutil del ícono */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
